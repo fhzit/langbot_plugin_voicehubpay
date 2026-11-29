@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: EventListener
+metadata:
+  name: coupon_query
+  label:
+    en_US: VoiceHubPay coupon auto lookup
+    zh_Hans: VoiceHubPay 点歌券自动查询
+  description:
+    en_US: 'In allowlisted groups, a bare order number or coupon code is looked up automatically.'
+    zh_Hans: '白名单群里直接发送订单号或点歌券码时自动查询；查不到不回复、不拦截消息。'
+spec: {}
+execution:
+  python:
+    path: coupon_query.py
+    attr: CouponAutoQuery

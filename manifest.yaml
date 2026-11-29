@@ -1,0 +1,126 @@
+apiVersion: v1
+kind: Plugin
+metadata:
+  author: fhzit
+  name: langbot_plugin_voicehubpay
+  repository: https://github.com/fhzit/langbot_plugin_voicehubpay
+  version: 0.1.0
+  description:
+    en_US: 'Look up VoiceHubPay orders and VoiceHub song-request coupons from chat.'
+    zh_Hans: '在授权的 QQ 群里按 VoiceHubPay 订单号、爱发电订单号或点歌券码查询订单与点歌券状态。'
+  label:
+    en_US: VoiceHubPay Coupon Lookup
+    zh_Hans: VoiceHubPay 点歌券查询
+spec:
+  config:
+    - name: voicehubpay_base_url
+      type: string
+      label:
+        en_US: 'VoiceHubPay base URL'
+        zh_Hans: 'VoiceHubPay 站点地址'
+      description:
+        en_US: 'Example: https://vhpay.example.com. No trailing slash.'
+        zh_Hans: '例如 https://vhpay.example.com，不要带末尾斜杠。'
+      required: true
+      default: ''
+    - name: voicehubpay_bot_token
+      type: string
+      label:
+        en_US: 'VoiceHubPay bot token'
+        zh_Hans: 'VoiceHubPay 机器人令牌'
+      description:
+        en_US: 'Value of BOT_QUERY_TOKEN on the VoiceHubPay server.'
+        zh_Hans: 'VoiceHubPay 服务端环境变量 BOT_QUERY_TOKEN 的值；未设置时接口返回 BOT_QUERY_DISABLED。'
+      required: true
+      default: ''
+    - name: voicehub_base_url
+      type: string
+      label:
+        en_US: 'VoiceHub base URL (optional)'
+        zh_Hans: 'VoiceHub 站点地址（可选）'
+      description:
+        en_US: 'Example: https://music.example.com. Without it, only order and delivery status are shown.'
+        zh_Hans: '例如 https://music.example.com。留空时订单与发货状态仍会回复，券状态显示为未配置。'
+      required: false
+      default: ''
+    - name: voicehub_api_key
+      type: string
+      label:
+        en_US: 'VoiceHub API key (optional)'
+        zh_Hans: 'VoiceHub API Key（可选）'
+      description:
+        en_US: 'API key with the card-codes:read permission.'
+        zh_Hans: '在 VoiceHub 后台创建的 API Key，必须勾选 card-codes:read 权限。'
+      required: false
+      default: ''
+    - name: group_ids
+      type: text
+      label:
+        en_US: 'Allowed group IDs'
+        zh_Hans: '授权群号白名单'
+      description:
+        en_US: 'Comma or newline separated QQ group numbers. Empty means no group is allowed.'
+        zh_Hans: '逗号或换行分隔的 QQ 群号，例如 681083581,987654321；留空表示不授权任何群。'
+      required: false
+      default: ''
+    - name: auto_query
+      type: boolean
+      label:
+        en_US: 'Auto lookup in allowlisted groups'
+        zh_Hans: '白名单群内自动识别'
+      description:
+        en_US: 'When enabled, a bare order number or coupon code in an allowlisted group is looked up automatically.'
+        zh_Hans: '开启后，白名单群里单行发送订单号或券码会自动查询；查不到时静默放行。'
+      required: false
+      default: true
+    - name: allow_private
+      type: boolean
+      label:
+        en_US: 'Allow private chat'
+        zh_Hans: '允许私聊查询'
+      description:
+        en_US: 'Allow commands in private chat. Off by default.'
+        zh_Hans: '允许私聊使用 /查券 与 /查单；默认只允许授权群。'
+      required: false
+      default: false
+    - name: show_full_code
+      type: boolean
+      label:
+        en_US: 'Show full coupon code'
+        zh_Hans: '显示完整券码'
+      description:
+        en_US: 'Show the full coupon code instead of a mask. Keep off in group chats.'
+        zh_Hans: '回复中显示完整券码；默认掩码，群聊场景建议保持关闭。'
+      required: false
+      default: false
+    - name: request_timeout_seconds
+      type: integer
+      label:
+        en_US: 'Request timeout (seconds)'
+        zh_Hans: '请求超时（秒）'
+      description:
+        en_US: 'Timeout for VoiceHubPay and VoiceHub requests, 1-60 seconds.'
+        zh_Hans: '单次请求 VoiceHubPay / VoiceHub 的超时，允许 1-60 秒。'
+      required: false
+      default: 10
+    - name: max_coupons
+      type: integer
+      label:
+        en_US: 'Max coupons per reply'
+        zh_Hans: '单次展示券数上限'
+      description:
+        en_US: 'Maximum coupons listed per reply, 1-20.'
+        zh_Hans: '一笔订单可能有多张券，回复只展示前 N 张；允许 1-20。'
+      required: false
+      default: 10
+  components:
+    Command:
+      fromDirs:
+        - path: components/commands/
+    EventListener:
+      fromDirs:
+        - path: components/event_listener/
+execution:
+  python:
+    path: main.py
+    attr: VoiceHubPayPlugin
