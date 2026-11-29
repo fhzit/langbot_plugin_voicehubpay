@@ -3,7 +3,7 @@
 本文件记录 langbot_plugin_voicehubpay 的用户可感知变更。格式参照 Keep a Changelog，
 版本号递增遵循语义化。
 
-## [v0.1.0] - 2026-11-22
+## [v0.1.0] - 2026-11-29
 
 ### 新增
 
