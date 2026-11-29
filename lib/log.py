@@ -8,4 +8,4 @@ from __future__ import annotations
 
 import logging
 
-logger = logging.getLogger("langbot_plugin_voicehub")
+logger = logging.getLogger("langbot_plugin_voicehubpay")
